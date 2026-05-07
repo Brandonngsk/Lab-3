@@ -8,9 +8,16 @@ def bubble_sort(arr, sorting_order):
 
     # Copy input list to results list
     arr_result = arr.copy()
+    
+    if type(arr) != int:
+        return 2
+   
 
     # Get number of elements in the list
     n = len(arr_result)
+    
+    if n == 0:  
+        return 0
 
     if n < 10:
         # Traverse through all array elements
@@ -20,6 +27,7 @@ def bubble_sort(arr, sorting_order):
 
             # Last i elements are already in place
             for j in range(0, n - i - 1):
+                
 
                 if sorting_order == SORT_ASCENDING:
                     if arr_result[j] > arr_result[j + 1]:
@@ -34,7 +42,7 @@ def bubble_sort(arr, sorting_order):
                     # Return an empty array
                     arr_result = []
     else:
-        arr_result = -1
+        arr_result = 1
 
     return arr_result
 
@@ -45,7 +53,7 @@ def main():
     # Sort in ascending order
     result = bubble_sort(arr, SORT_ASCENDING)
     print("\nSorted array in ascending order: ")
-    print(result)
+    print(result)   
 
     # Sort in descending order
     print("Sorted array in descending order: ")
