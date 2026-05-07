@@ -9,8 +9,9 @@ def bubble_sort(arr, sorting_order):
     # Copy input list to results list
     arr_result = arr.copy()
     
-    if type(arr) != int:
-        return 2
+    for item in arr_result:
+        if type(item) != int:
+            return 2
    
 
     # Get number of elements in the list
